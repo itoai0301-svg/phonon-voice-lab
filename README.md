@@ -1,4 +1,6 @@
 # Phonon voice lab
+[Gemini Live evaluation dashboard](https://luma-live.roundtable-b33d9de5.workers.dev/lab) · [Voicebench setup and integrations](eval/README.md)
+
 
 [Live Cloudflare app](https://phonon-voice-lab.roundtable-b33d9de5.workers.dev/)
 
