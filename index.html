@@ -1,0 +1,119 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Phonon · Voice lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8fc;color:#19192d;font:14px Arial,sans-serif}header{background:white;border-bottom:1px solid #e4e5ef}.wrap{width:min(1120px,92%);margin:auto}.row,nav,button,.tag{display:flex;align-items:center;gap:9px}.row{justify-content:space-between}nav{height:72px;gap:32px}b.brand{font-size:22px;letter-spacing:-1px;display:flex;align-items:center;gap:10px;margin-right:18px}.logo{display:flex;gap:3px;align-items:center;padding:7px;background:#6846ef;border-radius:11px;height:36px}.logo i{width:3px;height:10px;border-radius:4px;background:white}.logo i:nth-child(2){height:21px}.logo i:nth-child(3){height:15px}.logo i:nth-child(4){height:25px}
+button,select{cursor:pointer;font:inherit;color:inherit;background:white;border:1px solid #dddfe9;padding:11px 16px;border-radius:10px;font-weight:500}button:hover{filter:brightness(.96)}button:disabled{opacity:.55;cursor:wait}nav button{height:100%;border:none;border-radius:0;padding:0;color:#66677c;border-bottom:3px solid transparent}nav .on{border-color:#6947ee;color:#6040dd}.tag{color:#147657;font-size:13px;margin-left:auto}.dot{width:8px;height:8px;border-radius:100%;background:#1cb886;box-shadow:0 0 0 4px #e0f8ee}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1.3px}h2{font-size:21px;letter-spacing:-.6px}p,small,.muted{color:#696c83;line-height:1.5}p{margin-top:6px}.head{margin:33px 0 23px}.primary{background:#6746ed;color:white;border-color:#6746ed;font-weight:600}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.box{background:white;border:1px solid #e3e4ef;border-radius:17px;box-shadow:0 3px 6px #24235a04}.studio{overflow:hidden;background:linear-gradient(110deg,#f5f3ff,#fdfcff 50%,#eff6ff);position:relative;text-align:center}.toolbar{padding:19px 23px;position:relative;z-index:1}.toolbar b{font-size:15px}.badge{color:#6846da;background:#ebe6ff;padding:5px 8px;font-size:12px;border-radius:6px}.toolbar span{display:flex;align-items:center;gap:9px}.toolbar button{background:#ffffffaa;padding:8px 12px;font-size:13px}canvas{width:100%;position:absolute;left:0;top:36px;height:192px;pointer-events:none}#mic{position:relative;margin:22px auto 26px;border:5px solid white;width:84px;height:84px;border-radius:50%;justify-content:center;background:linear-gradient(145deg,#8b67ff,#532bec);color:white;box-shadow:0 0 0 10px #785aff1c,0 0 0 21px #7952ff0c,0 9px 28px #6245dc44}#mic svg{width:32px;height:32px}#status{position:relative;font-size:18px;letter-spacing:-.4px}.entry{background:#fff;max-width:680px;width:92%;margin:20px auto 23px;padding:6px 6px 6px 16px;border-radius:13px;border:1px solid #dcdeeb;box-shadow:0 4px 15px #45319f09}.entry input{border:0;min-width:0;flex:1;font:inherit;padding:9px 0;outline-color:#7951f5}.entry button{padding:10px 15px}#player{margin:0 auto 16px;height:36px;width:min(90%,500px)}.section{margin:28px 0 15px}.section button{font-size:13px;padding:8px 12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.metric{padding:18px 19px;position:relative}.metric label{display:flex;align-items:center;gap:9px;color:#55586f;font-size:13px}.ico{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:var(--c);background:color-mix(in srgb,var(--c) 10%,white)}.value{font-size:30px;font-weight:600;letter-spacing:-1px;margin-top:14px}.value small{font-size:15px;letter-spacing:0;font-weight:400}.chart{position:absolute;right:15px;bottom:19px;width:34%;height:37px}.table{overflow:auto;margin-bottom:18px}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:13px}td,th{padding:15px 20px;border-bottom:1px solid #eeeef5}th{font-weight:500;color:#63677e;background:#fcfcff}td:first-child{max-width:375px;white-space:normal;line-height:1.5}tr:last-child td{border:none}.pass,.fail{border-radius:20px;padding:5px 10px;color:#107755;background:#e3f9ef}.fail{color:#a33e24;background:#ffede6}td button{padding:5px;color:#6846ed}details{padding:18px;margin-bottom:35px;line-height:1.8}summary{cursor:pointer}a{color:#6141da} [hidden]{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.chart{width:26%}nav{gap:14px}.tag{font-size:0}.head{flex-wrap:wrap;gap:16px}.toolbar{padding:16px 10px}.toolbar .badge{display:none}.metric{padding:12px}.value{font-size:24px}.grid{gap:9px}.brand{margin-right:0!important}nav button{font-size:12px}.toolbar span{font-size:12px}.toolbar b{font-size:13px}.entry button{font-size:12px;padding:11px}.section h2{font-size:19px}.chart{height:24px;right:8px;bottom:12px}.value small{font-size:12px}}
+</style>
+<header><nav class=wrap><b class=brand><span class=logo><i></i><i></i><i></i><i></i><i></i></span>Phonon</b><button class=on id=lab>Voice lab</button><button id=history>Benchmarks</button><span class=tag><i class=dot></i><span id=online>Connecting</span></span></nav></header>
+<main class=wrap>
+<div class="head row"><div><h1 id=title>Voice lab</h1><p id=sub>Test the voice model and track performance in real time.</p></div><button class=primary id=batch>▷ &nbsp; Run benchmark</button></div>
+<section class="studio box" id=studio><div class="toolbar row"><span><b id=model>Phonon</b><strong class=badge>Q8</strong></span><span class=muted>English (US) &nbsp; · &nbsp; Easton</span></div>
+<canvas></canvas><button id=mic aria-label="Start or stop recording"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg></button>
+<b id=status aria-live=polite>Tap to speak</b><p id=hint>Phonon will read your words back to you.</p>
+<form class="row entry" id=form><input id=promptText maxlength=350 required placeholder="Or type a sentence to test…" aria-label="Test sentence"><button class=primary id=speak><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4L19 12 6 20Z"/></svg> Generate</button></form><audio id=player hidden controls></audio></section>
+<div class="section row"><h2>Live performance</h2><select id=mode aria-label="Metrics view"><option>Latest run</option><option>Session average</option></select></div>
+<div class=grid id=metrics></div>
+<div class="section row"><h2>Test results &nbsp;<small id=count></small></h2><button id=download>↓ &nbsp; Export CSV</button></div>
+<div class="box table"><table><thead><tr><th>Test sentence</th><th>First audio</th><th>RTF</th><th>Word error</th><th>Clipping</th><th>Status</th><th>Retest</th></tr></thead><tbody id=rows></tbody></table></div>
+<p style="margin-bottom:16px">Baseline note · Whisper wrote “seven thirty” as “7.30” and “five thousand” as “5,000”. Both count as word errors here. Expand each sentence to compare.</p><details class=box id=info><summary>How tests are scored</summary><p>Each run must produce audible audio (RMS above 0.001), less than 0.1% clipped samples, a real-time factor below 1, and at most 10% word error. These are lab thresholds. Missing recognition scores are marked incomplete. Expand a sentence for the transcript.</p><p>First audio measures server time to the first PCM chunk. Real-time factor divides synthesis time by output length. Both exclude microphone transcription, queueing, network delivery to the browser and evaluation. Charts show the last 12 completed tests. The initial six tests ran on this server. Your additional tests last until refresh.</p><p>Whisper tiny.en checks English speech against the prompt after stripping punctuation and case. Recognition errors and number formatting can affect the score. This measures intelligibility, not naturalness. Recordings are sent to this server for transcription. The model repeats your words without answering questions.</p><p><a href="https://huggingface.co/gradium/phonon-40m-multilingual">Gradium’s published English results</a> for 40M multilingual are 2.0% hard-set and 0.48% Seed-TTS LLM-assisted WER. Those tests use a different scoring method.</p></details>
+</main><script>
+const $=id=>document.getElementById(id), C=document.querySelector('canvas'),g=C.getContext('2d')
+let active=false,rec,ctx,data=[],suite=[],busy=false,stop=false,lastURL
+function wave(t=0){
+let w=C.width=C.offsetWidth*2,h=C.height=384
+let grad=g.createLinearGradient(0,0,w,0)
+;['#567eff','#9854ff','#7741f9','#aa4bff','#508aff'].forEach((c,i)=>grad.addColorStop(i/4,c))
+g.strokeStyle=grad;g.lineWidth=1.6
+for(let j=0;j<46;j++){
+g.beginPath();let f=j/45
+for(let i=0;i<=600;i++){
+let x=i/600,z=Math.min(x,1-x),k=x<.5?1:-1
+let a=18+103*Math.exp(-(((z-.21)/.115)**2))+45*Math.exp(-(((z-.39)/.05)**2))
+let y=a*Math.sin(z*27+f*3.4+k*.45+t)*(.38+.62*Math.sin(f*3.14))+22*Math.sin(z*49+f*4+t)
+g.lineTo(w*x,192+k*y)}
+g.globalAlpha=.22+.22*Math.sin(f*3.14);g.stroke()}
+}
+wave();window.onresize=()=>wave();setInterval(()=>{if(active)wave(Date.now()/280)},55)
+const fields=[['first','First audio','ms','#7651ed','M13 2 4 14h7l-1 8 10-13h-8z'],['rtf','Real-time factor','×','#168fcc','M2 13h5l3-9 4 16 3-7h5'],['wer','Word error rate','%','#e98a32','M4 12l5 5L20 6'],['duration','Audio duration','s','#16aa88','M12 3a9 9 0 1 0 .01 0M12 7v5l3 2']]
+function verdict(r){return r.error?'Error':r.wer==null?'Incomplete':r.wer<=10&&r.rtf<1&&r.clip<.1&&r.rms>.001?'Passed':'Failed'}
+function draw(r=data.at(-1)){
+$('metrics').innerHTML=fields.map(([key,name,unit,c,path],i)=>{
+let arr=data.map(d=>d[key]).filter(x=>x!=null),v=$('mode').selectedIndex&&arr.length?+(arr.reduce((a,b)=>a+b)/arr.length).toFixed(key==='first'?0:3):r?.[key]
+arr=arr.slice(-12)
+let min=Math.min(...arr),range=Math.max(...arr)-min||1
+let line=arr.map((x,j)=>j*100/Math.max(1,arr.length-1)+','+(31-26*(x-min)/range)).join(' ')
+return '<div class="metric box" style="--c:'+c+'"><label><span class=ico><svg viewBox="0 0 24 24"><path d="'+path+'"/></svg></span>'+name+'</label><div class=value>'+(v??'—')+' <small>'+unit+'</small></div><svg class=chart viewBox="0 0 100 40" preserveAspectRatio="none"><defs><linearGradient id="c'+i+'" x2="0" y2="1"><stop stop-color="'+c+'" stop-opacity=".23"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></linearGradient></defs>'+(line?'<polygon points="0,40 '+line+' 100,40" fill="url(#c'+i+')" stroke="none"/><polyline points="'+line+'" stroke="'+c+'" stroke-width="2.5"/>':'')+'</svg></div>'}).join('')
+$('count').textContent=data.filter(r=>verdict(r)==='Passed').length+' of '+data.length+' passed'
+$('rows').replaceChildren()
+for(let r of [...data].reverse()){
+let tr=$('rows').insertRow(),d=document.createElement('details'),s=document.createElement('summary')
+d.style='padding:0;margin:0';s.textContent=r.text;d.append(s,document.createTextNode(r.error||('Whisper: '+(r.heard??'Unavailable')+' · '+r.ms+' ms synthesis · '+r.duration+' s audio · RMS '+r.rms)));tr.insertCell().append(d)
+for(let [k,u] of [['first',' ms'],['rtf','×'],['wer','%'],['clip','%']])tr.insertCell().textContent=r[k]==null?'—':r[k]+u
+let v=verdict(r);tr.insertCell().innerHTML='<span class="'+(v==='Passed'?'pass':'fail')+'">'+v+'</span>'
+let b=document.createElement('button');b.textContent='↻';b.title='Retest sentence';b.onclick=()=>single(r.text);tr.insertCell().append(b)
+}}
+$('mode').onchange=()=>draw()
+function state(msg,detail=''){ $('status').textContent=msg;$('hint').textContent=detail}
+function hold(x){busy=active=x;$('speak').disabled=$('mic').disabled=$('batch').disabled=x;if(!x)wave()}
+function unlock(){ctx??=new AudioContext();ctx.resume();$('player').pause()}
+async function test(text,play){
+let res=await fetch('/api/speak',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})})
+if(!res.ok)throw Error('Synthesis unavailable')
+let buf='',time=0,parts=[],rate,result
+for await(let chunk of res.body.pipeThrough(new TextDecoderStream())){
+let lines=(buf+chunk).split('\n');buf=lines.pop()
+for(let l of lines){
+let packet=JSON.parse(l)
+if(packet.error)throw Error(packet.error)
+if(packet.metrics)draw(packet.metrics)
+if(packet.result)result=packet.result
+if(packet.pcm&&play){
+rate=packet.rate
+let p=Uint8Array.from(atob(packet.pcm),c=>c.charCodeAt(0));parts.push(p)
+let audio=ctx.createBuffer(1,p.length/2,rate);audio.copyToChannel(Float32Array.from(new Int16Array(p.buffer),x=>x/32768),0)
+let src=ctx.createBufferSource();src.buffer=audio;src.connect(ctx.destination);time=Math.max(time,ctx.currentTime+.015);src.start(time);time+=audio.duration
+state('Playing Phonon',text)
+}}}
+if(!result)throw Error('Incomplete audio stream')
+data.push(result);draw()
+if(play){
+let h=new DataView(new ArrayBuffer(44)),n=parts.reduce((a,b)=>a+b.length,0)
+;[... 'RIFF    WAVEfmt                     data'].forEach((c,i)=>h.setUint8(i,c.charCodeAt(0)))
+;[[4,n+36],[16,16],[24,rate],[28,rate*2],[40,n]].forEach(([i,v])=>h.setUint32(i,v,true))
+;[[20,1],[22,1],[32,2],[34,16]].forEach(([i,v])=>h.setUint16(i,v,true))
+if(lastURL)URL.revokeObjectURL(lastURL)
+$('player').src=lastURL=URL.createObjectURL(new Blob([h.buffer,...parts],{type:'audio/wav'}));$('player').hidden=false
+await new Promise(resolve=>setTimeout(resolve,Math.max(0,time-ctx.currentTime)*1000))
+state(verdict(result)+' · Tap to speak again',text)
+}}
+async function single(text){if(busy||!text.trim())return;unlock();hold(true);state('Generating…',text)
+try{await test(text,true)}catch(e){data.push({text,error:e.message});draw();state('Try again',e.message)}finally{hold(false)}}
+$('form').onsubmit=e=>{e.preventDefault();single($('promptText').value)}
+$('mic').onclick=async()=>{
+if(rec?.state==='recording'){rec.stop();return}
+try{unlock();let stream=await navigator.mediaDevices.getUserMedia({audio:true}),pieces=[]
+rec=new MediaRecorder(stream);let current=rec
+rec.ondataavailable=e=>pieces.push(e.data)
+rec.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());hold(true);state('Transcribing…')
+try{let r=await (await fetch('/api/listen',{method:'POST',body:new Blob(pieces)})).json()
+if(!r.text)throw Error('No speech detected. Try typing a sentence.')
+$('promptText').value=r.text;hold(false);await single(r.text)}catch(e){hold(false);state('Could not transcribe',e.message)}}
+rec.start();hold(true);$('mic').disabled=false;state('Listening…','Tap again to finish · 15 seconds maximum')
+setTimeout(()=>{if(current.state==='recording')current.stop()},15000)
+}catch(e){state('Microphone unavailable','Allow microphone access or type a sentence below.')}}
+$('batch').onclick=async()=>{
+if(busy){stop=true;return}
+hold(true);stop=false;$('batch').disabled=false
+let start=data.length
+for(let [i,text] of suite.entries()){
+if(stop)break
+$('batch').textContent='Stop · '+(i+1)+' / '+suite.length;state('Testing '+(i+1)+' of '+suite.length,text)
+try{await test(text,false)}catch(e){data.push({text,error:e.message});draw()}}
+hold(false);$('batch').textContent='▷  Run benchmark';state(stop?'Benchmark stopped':'Benchmark complete',data.slice(start).filter(r=>verdict(r)==='Passed').length+' of '+(data.length-start)+' passed · Tap to speak')}
+for(let id of ['lab','history'])$(id).onclick=()=>{
+let lab=id==='lab';$('studio').hidden=!lab;$('title').textContent=lab?'Voice lab':'Benchmarks';$('sub').textContent=lab?'Test the voice model and track performance in real time.':'Run six English test cases or inspect individual results.';$('lab').classList.toggle('on',lab);$('history').classList.toggle('on',!lab);$('mode').selectedIndex=+!lab;draw()}
+$('download').onclick=()=>{
+let keys=['text','heard','first','ms','duration','rtf','wer','clip','rms','status','error'],a=document.createElement('a')
+a.href=URL.createObjectURL(new Blob([[keys.join(','),...data.map(r=>keys.map(k=>'"'+String(k==='status'?verdict(r):r[k]??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(','))].join('\n')],{type:'text/csv'}));a.download='phonon-results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+fetch('/api/results').then(r=>r.json()).then(r=>{suite=r.cases;data=r.rows;$('model').textContent=r.model.includes('31m')?'Phonon 31M':'Phonon 40M';$('online').textContent='Model online';draw()}).catch(()=>{$('online').textContent='Offline'})
+</script></html>
