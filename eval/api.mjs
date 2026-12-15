@@ -6,7 +6,10 @@ export async function api(req,env){
  if(req.method!=='POST'||req.headers.get('origin')!==u.origin||req.headers.get('content-type')!=='application/json')return reply({error:'Invalid request'},403)
  if(!env.LUMA_ACCESS_CODE||!env.GEMINI_API_KEY)return reply({error:'Missing server configuration'},503)
  const code=req.headers.get('X-Lab-Code')||''
- if(code!==env.LUMA_ACCESS_CODE){
+ const ticket=req.headers.get('X-Lab-Trial')
+ const trial=ticket && Date.now()<Number(env.TRIAL_UNTIL) && ticket.length===48 &&
+   Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ticket))),b=>b.toString(16).padStart(2,'0')).join('')===env.TRIAL_HASH
+ if(!trial&&code!==env.LUMA_ACCESS_CODE){
  const ok=await env.REEL_LIMIT.limit({key:'lab-login:'+req.headers.get('cf-connecting-ip')})
  return reply({error:ok.success?'Check your Luma access code.':'Too many login attempts.'},ok.success?401:429)
  }

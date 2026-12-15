@@ -7,3 +7,19 @@ __pycache__/
 
 eval/assets.mjs
 eval/bridge.mjs
+
+# Local credentials and private evaluation data
+.dev.vars*
+*.pem
+*.key
+*.p12
+*.pfx
+*.bundle
+credentials*.json
+*service-account*.json
+secrets.*
+voicebench.json
+turns.csv
+cases.json
+simulations.json
+*.webm

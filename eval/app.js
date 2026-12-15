@@ -1,3 +1,12 @@
+const ticket=new URLSearchParams(location.hash.slice(1)).get('trial')
+if(ticket&&/^[0-9a-f]{48}$/.test(ticket)){
+ sessionStorage.setItem('labTrial',ticket)
+ history.replaceState(null,'',location.pathname)
+}
+const trial=sessionStorage.getItem('labTrial')
+if(trial){
+ document.getElementById('code').previousElementSibling.hidden=true;document.getElementById('code').hidden=true;document.getElementById('code').nextElementSibling.hidden=true
+}
 const $=id=>document.getElementById(id),val=id=>$(id).value.trim(),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),notice=s=>$('notice').textContent=s||'',now=()=>performance.now()
 const models=[...$('model').options].map(o=>o.value),dimensions=['relevance','roleFit','completeness','accuracy','tone']
 let conf,session,ctx,sequence=0,rows=[],cases=[],batch=false,stop=false,activity=0,connecting=false
@@ -9,7 +18,7 @@ $('close').onclick=()=>$('config').close()
 function save(){
  conf={role:val('role')+'\n'+val('prompt'),model:val('model'),voice:val('voice'),minimum:+val('minimum'),limit:+val('limit')}
  $('roleName').textContent=val('role');$('voiceName').textContent=conf.voice;$('modelLabel').textContent=conf.model
- $('access').textContent=val('code')?'Access settings':'Connect'
+ $('access').textContent=trial?'Test session':val('code')?'Access settings':'Connect'
 }
 save()
 $('preferences').onsubmit=e=>{e.preventDefault();if(batch||connecting)return notice('Finish the current run first.');end();save();$('config').close();notice('')}
@@ -22,10 +31,10 @@ function tab(id){
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab))
 async function api(path,data,c=conf){
- const r=await fetch('/lab/api/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-Lab-Code':val('code')},body:JSON.stringify({...c,...data}),signal:AbortSignal.timeout(45000)})
- const body=await r.json();if(!r.ok)throw Error(body.error||'Request failed');return body
+ const r=await fetch('/lab/api/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-Lab-Code':val('code'),...(trial?{'X-Lab-Trial':trial}:{})},body:JSON.stringify({...c,...data}),signal:AbortSignal.timeout(45000)})
+ const body=await r.json();if(trial&&r.status===401){sessionStorage.removeItem('labTrial');throw Error('Test link expired. Reload to use standard access.')}if(!r.ok)throw Error(body.error||'Request failed');return body
 }
-function guard(){if(!val('code')){open();return false}notice('');return true}
+function guard(){if(!trial&&!val('code')){open();return false}notice('');return true}
 function audio(){ctx??=new AudioContext();return ctx.resume()}
 function encode(bytes){let s='';for(let i=0;i<bytes.length;i+=16000)s+=String.fromCharCode(...bytes.subarray(i,i+16000));return btoa(s)}
 function wav(parts,rate,max=Infinity){
